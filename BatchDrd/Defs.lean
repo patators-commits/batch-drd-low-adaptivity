@@ -58,28 +58,4 @@ def IsOptimal (n cap r : ℕ) (z : ℝ) : Prop :=
   (∃ P : Policy, Fits n cap r P ∧ Valid P (span 0 n) ∧ score n P = z) ∧
   (∀ P : Policy, Fits n cap r P → Valid P (span 0 n) → z ≤ score n P)
 
-def Terminal {H : Type*} (D : Set (Set H)) (S : Set H) : Prop :=
-  ∃ U ∈ D, S ⊆ U
-
-def PairwiseCompatible {H : Type*} (D : Set (Set H)) (S : Set H) : Prop :=
-  ∀ x ∈ S, ∀ y ∈ S, ∃ U ∈ D, x ∈ U ∧ y ∈ U
-
-def triangleRegions : Set (Set (Fin 3)) :=
-  {U | ∃ z : Fin 3, U = {x | x ≠ z}}
-
-def MonoSet {ι : Type*} (f : Finset ι → ℝ) : Prop :=
-  ∀ A B, A ⊆ B → f A ≤ f B
-
-def Diminishing {ι : Type*} [DecidableEq ι] (f : Finset ι → ℝ) : Prop :=
-  ∀ A B, A ⊆ B → ∀ e, e ∉ B → f (insert e B) - f B ≤ f (insert e A) - f A
-
-def truncated {ι : Type*} (f : Finset ι → ℝ) (θ : ℝ) (A : Finset ι) : ℝ :=
-  min (f A) θ
-
-noncomputable def metricCost {P E : Type*} [Fintype E] (use : P → E → ℝ) (d : E → ℝ) (π : P) : ℝ :=
-  ∑ e, use π e * d e
-
-noncomputable def metricMean {T : Type*} [Fintype T] (w : T → ℝ) (f : T → ℝ) : ℝ :=
-  ∑ t, w t * f t
-
 end BatchDrd
