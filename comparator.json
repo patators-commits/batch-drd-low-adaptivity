@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BatchDrd.exact_batch_and_sequential_optimum",
+    "BatchDrd.exact_adaptivity_gap",
+    "BatchDrd.helly_nonconformal_triangle_gap",
+    "BatchDrd.truncated_submodular_coverage",
+    "BatchDrd.metric_tree_embedding_transfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

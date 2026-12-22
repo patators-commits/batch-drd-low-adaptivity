@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Low-Adaptivity Batch Decision Region Determination: Exact r-Round Adaptivity Gap, Helly Non-Conformality, and Tree-Metric Transfer"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving five theorems on bounded-round batch testing and Decision Region Determination (DRD): (1) exact minimum expected cost 2 * ((r + n % r) * 2^(n / r) - r) for r-round batch policies versus 2 * n for sequential policies on the n-level dyadic test family; (2) the sharp adaptivity gap lower bound r * (2^(n / r) - 1) / n with equality iff r divides n, together with strict monotonicity of r * (2^(n / r) - 1); (3) Helly non-conformality separating pairwise compatibility from terminal region coverage; (4) preservation of monotonicity and diminishing returns under threshold truncation min(f(A), theta); and (5) approximation-factor multiplication rho * alpha under dominating tree-metric embeddings.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ['cs.DS', 'math.OC']
+  msc2020: ['68W25', '90C27']
+
+sources:
+  - title: "Exact r-Round Adaptivity Gaps, Helly Non-Conformality, and Tree-Metric Transfer in Batch Decision Region Determination"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original exact all-(n, r) batch vs. sequential adaptivity optimum and divisibility
+      gap characterization (r * (2^(n/r) - 1) / n), combined with Helly non-conformality,
+      truncated submodular coverage preservation, and dominating tree-metric approximation
+      transfer.
+  - title: "Adaptivity in adaptive submodularity"
+    authors:
+      - "Hossein Esfandiari"
+      - "Amin Karbasi"
+      - "Vahab Mirrokni"
+    type: "paper"
+    location: "COLT 2021 (PMLR 134:1823-1846)"
+    relationship: "background"
+    note: "Studies bounded-round batch adaptive submodular optimization and adaptivity gaps."
+    author_endorsement: "not-contacted" 
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves all five advertised theorems in Challenge.lean (plus finite mixture lower bounds and exact 2 * weight(T) recursive tree-tour optimality in BatchDrd/Core.lean) using zero sorry, zero native_decide, and only standard Lean axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof synthesis, automated rational/exact
+        counterexample falsification suite, quantifier court auditing, and complete
+        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
+        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "Linux 12-thread verification node + local Windows workstation"
+      prompting_notes: >-
+        Independent cross-architecture rounds audited candidate theorems against exact
+        counterexamples before pinning statement quantifiers and synthesizing complete
+        sorry-free Lean 4 proofs.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    none
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed prior to submission under the author's direction: audited every
+    definition and theorem signature in Challenge.lean for non-vacuity and exact
+    quantifier alignment against the cited mathematical sources, verified absence of
+    sorry, native_decide, or custom axioms across all proof modules, and checked
+    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+
+alignment:
+  namespace: "BatchDrd"
+  statements:
+    - source: "Exact r-round batch and n-round sequential optimal cost"
+      lean: "BatchDrd.exact_batch_and_sequential_optimum"
+      module: "Solution"
+      status: "proved"
+      note: "Proves IsOptimal n n r (optimum n r) and IsOptimal n 1 n (2 * n)."
+    - source: "Exact r-round adaptivity gap and divisibility characterization"
+      lean: "BatchDrd.exact_adaptivity_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Proves ratio >= r * (2^(n/r) - 1) / n with equality iff r | n and strict envelope decrease."
+    - source: "Helly non-conformality gap on overlapping DRD regions"
+      lean: "BatchDrd.helly_nonconformal_triangle_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Proves Terminal -> PairwiseCompatible and exhibits the 3-region pairwise-compatible non-terminal triangle."
+    - source: "Truncated submodular coverage preservation"
+      lean: "BatchDrd.truncated_submodular_coverage"
+      module: "Solution"
+      status: "proved"
+      note: "Proves min(f(A), theta) preserves monotonicity, diminishing returns, and threshold saturation."
+    - source: "Probabilistic dominating tree-metric transfer"
+      lean: "BatchDrd.metric_tree_embedding_transfer"
+      module: "Solution"
+      status: "proved"
+      note: "Proves rho-approximate tree-metric policies transfer with factor rho * alpha."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.
