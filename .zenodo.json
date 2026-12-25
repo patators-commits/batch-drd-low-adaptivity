@@ -1,0 +1,46 @@
+{
+  "title": "Low-Adaptivity Batch Identification: General-Cost Spine Reduction, Partition & Smith-Order Obstructions, Dyadic Zero-Penalty Compression, and Width-Capped Randomized Minimax Gap",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of bounded-width, bounded-round adaptive batch identification (adapting Voskresenskii, Chapter 2 of doi:10.5281/zenodo.25601139): (1) constructive OPT-blind spine reduction spinePolicy (clean (range n) (path P)) for arbitrary nonnegative item costs c and defect weights w, joint (cap, r) feasibility n &lt;= r * cap, and exact ordered-partition block-savings identity; (2) exact dyadic (cap, r) minimum expected cost 2 * ((r + n % r) * 2^(n / r) - r), proving zero expected-cost penalty when compressing batch width from n down to ceil(n / r); (3) exact 2-round reduction of proportional-weight (c = w = s) batch testing to PARTITION ((3/4) S^2 lower bound achieved iff an exact half-weight split exists), paired with a 3-item c_i / w_i-ordered counterexample where every optimal 2-round policy must query the non-contiguous first batch {0, 2}; (4) universal (3/4) W worst-case expected query cost lower bound across all randomized two-batch partition lotteries; and (5) exact 2-round randomized minimax values on (2k + 2)-item heavy-spike profiles over all covering lotteries (including overlapping repeat queries), proving V(2k + 2) = (W^2 - H*L)/W versus V(k + 1) = (W^2 - A*B)/W and establishing a strict worst-case width-compression penalty.</p><p>Machine-verified in Lean 4 + Mathlib with zero <code>sorry</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>; Concept DOI <a href=\"https://doi.org/10.5281/zenodo.25601138\">10.5281/zenodo.25601138</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "batch testing",
+    "low adaptivity",
+    "decision trees",
+    "combinatorial optimization",
+    "cs.DS",
+    "cs.DM",
+    "math.OC",
+    "MSC 68W27",
+    "MSC 90B40",
+    "MSC 68Q25"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/batch-drd-low-adaptivity",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25430043",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
