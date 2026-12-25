@@ -2,9 +2,11 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "BatchDrd.joint_capacity_round_feasibility_and_optimum",
-    "BatchDrd.randomized_batch_minimax_lower_bound",
-    "BatchDrd.exact_adaptivity_gap"
+    "BatchDrd.general_cost_spine_reduction_and_feasibility",
+    "BatchDrd.dyadic_zero_penalty_width_compression_optimum",
+    "BatchDrd.two_round_partition_reduction_and_smith_order_counterexample",
+    "BatchDrd.randomized_two_batch_search_lower_bound",
+    "BatchDrd.spike_values_and_width_compression_gap"
   ],
   "definition_names": [],
   "permitted_axioms": [

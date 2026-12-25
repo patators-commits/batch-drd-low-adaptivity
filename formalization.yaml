@@ -2,9 +2,25 @@
 version: "v0.4"
 
 project:
-  name: "Low-Adaptivity Batch Identification: Exact (cap, r) Feasibility & Optimality, Randomized Minimax Invariance, and Exact r-Round Adaptivity Gap"
+  name: "Low-Adaptivity Batch Identification: General-Cost Spine Reduction, Partition & Smith-Order Obstructions, Dyadic Zero-Penalty Compression, and Width-Capped Randomized Minimax Gap"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of exact bounded-width, bounded-round adaptive batch identification versus sequential identification on the n-level dyadic test family: (1) proves the exact feasibility cutoff (a valid r-round policy of batch width <= cap exists iff n <= r * cap) and proves that whenever 0 < r and n <= r * cap (including minimal batch width cap = ceil(n / r)), the exact minimum expected cost equals optimum(n, r) = 2 * ((r + n % r) * 2^(n / r) - r), incurring zero expected-cost penalty from compressing batch width from n down to ceil(n / r), while unit-width n-round sequential testing achieves optimal cost 2 * n; (2) proves randomized minimax invariance showing that no probability mixture over valid (cap, r)-bounded policies achieves expected cost below optimum(n, r); and (3) proves the sharp finite-n adaptivity ratio lower bound r * (2^(n / r) - 1) / n with equality iff r divides n, together with strict continuous monotonicity of s -> s * (2^(n / s) - 1).
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    of bounded-width, bounded-round adaptive batch identification (adapting Voskresenskii,
+    Chapter 2 of doi:10.5281/zenodo.25601139):
+    (1) constructive OPT-blind spine reduction spinePolicy (clean (range n) (path P)) for
+    arbitrary nonnegative item costs c and defect weights w, joint (cap, r) feasibility
+    n <= r * cap, and exact ordered-partition block-savings identity;
+    (2) exact dyadic (cap, r) minimum expected cost 2 * ((r + n % r) * 2^(n / r) - r), proving
+    zero expected-cost penalty when compressing batch width from n down to ceil(n / r);
+    (3) exact 2-round reduction of proportional-weight (c = w = s) batch testing to PARTITION
+    ((3/4) S^2 lower bound achieved iff an exact half-weight split exists), paired with a
+    3-item c_i / w_i-ordered counterexample where every optimal 2-round policy must query the
+    non-contiguous first batch {0, 2};
+    (4) universal (3/4) W worst-case expected query cost lower bound across all randomized
+    two-batch partition lotteries; and
+    (5) exact 2-round randomized minimax values on (2k + 2)-item heavy-spike profiles over all
+    covering lotteries (including overlapping repeat queries), proving V(2k + 2) = (W^2 - H*L)/W
+    versus V(k + 1) = (W^2 - A*B)/W and establishing a strict worst-case width-compression penalty.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -12,37 +28,44 @@ project:
     - "Aleksei Voskresenskii"
 
 classification:
-  arxiv: ['cs.DS', 'math.OC']
-  msc2020: ['68W25', '90C27']
+  arxiv: ['cs.DS', 'cs.DM', 'math.OC']
+  msc2020: ['68W27', '90B40', '68Q25']
 
 sources:
-  - title: "Exact (cap, r)-Constrained Batch Optimality, Randomized Minimax Invariance, and Divisibility-Sensitive Adaptivity Gaps in Dyadic Batch Identification"
+  - title: "Action Sufficiency under Bounded Observation, State, and Verification Budgets (Chapter 2: Low-Adaptivity Batch Identification and Width Compression)"
     authors:
       - "Aleksei Voskresenskii"
-    type: "original-proof"
-    relationship: "other"
+    id: "https://doi.org/10.5281/zenodo.25601139"
+    type: "paper"
+    location: "Zenodo Monograph doi:10.5281/zenodo.25601139 (December 2026), Chapter 2"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
     author_endorsement: "participated"
     note: >-
-      Original exact all-(n, cap, r) feasibility and optimal expected-cost characterization
-      2 * ((r + n % r) * 2^(n / r) - r), zero-penalty width compression down to ceil(n / r),
-      randomized mixture minimax invariance, and sharp divisibility-sensitive adaptivity gap
-      r * (2^(n / r) - 1) / n.
-  - title: "Adaptivity in adaptive submodularity"
+      Formalizes the general-cost none-spine reduction, dyadic zero-penalty batch-width
+      compression optimum, 2-round PARTITION reduction and non-contiguous Smith-order
+      counterexample, universal (3/4) W randomized two-batch lower bound, and exact
+      uncapped vs width-capped randomized minimax values on heavy-spike cost families.
+  - title: "Optimal Diagnosis of Digital Systems"
     authors:
-      - "Hossein Esfandiari"
-      - "Amin Karbasi"
-      - "Vahab Mirrokni"
+      - "Michael R. Garey"
+    id: "https://doi.org/10.1137/0201003"
     type: "paper"
-    location: "COLT 2021 (PMLR 134:1823-1846)"
+    location: "SIAM Journal on Computing, 1(1):30-36, 1972"
     relationship: "background"
-    note: "Studies bounded-round batch adaptive testing and adaptivity gaps."
+    note: "Classical sequential fault-identification baseline contrasted with bounded-round batch schedules."
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/patators-commits/drd-sgsd-polylog-approximation"
+    relationship: "other"
+    note: "Companion arbitrary-hypergraph SGSD greedy decision-tree approximation formalization."
 
 status:
   scope: >-
-    Unconditionally proves all three principal bounded-round and bounded-width batch identification theorems in Challenge.lean using zero sorry, zero native_decide, and only standard Lean axioms.
+    Unconditionally proves all five advertised theorems in Challenge.lean (plus supporting
+    dyadic envelope and round-tradeoff monotonicity lemmas in BatchDrd.Core) with zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -59,18 +82,19 @@ automation:
         - "gemini-4-carbon"
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
-        Adversarial multi-model mathematical proof synthesis, automated rational/exact
-        counterexample falsification suite, quantifier court auditing, and complete
-        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
-        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+        Adversarial multi-model mathematical proof synthesis, exact LP/minimax rational
+        counterexample suite, quantifier court auditing, and complete Lean 4.37.1 + Mathlib v4.37.1
+        formalization verified via lake comparator (Lean kernel, con-ron, and NanoDa) with zero
+        sorry and zero native_decide.
       cost:
         wall_time: "1 day"
         spend_usd: "subscription-based"
         hardware: "Linux 12-thread verification node + local Windows workstation"
       prompting_notes: >-
-        Independent cross-architecture rounds audited candidate theorems against exact
-        counterexamples before pinning statement quantifiers and synthesizing complete
-        sorry-free Lean 4 proofs.
+        Extended the dyadic model to arbitrary nonnegative cost/weight pairs (c, w), verified
+        the 3-item non-contiguous Smith-ratio counterexample and 2-round PARTITION reduction,
+        and proved exact uncapped vs width-capped randomized minimax values over general
+        2-round covering lotteries.
   spend_usd: "subscription-based"
   notes: >-
     Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
@@ -84,30 +108,39 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii: audited all general-cost spine,
+    PARTITION/Smith, dyadic compression, and CoveringLottery minimax definitions and theorem
+    signatures in Challenge.lean, verified zero sorry, zero native_decide, and standard axioms
+    only, and checked Challenge-Solution compatibility via lake comparator.
 
 alignment:
   namespace: "BatchDrd"
   statements:
-    - source: "Joint (cap, r) feasibility cutoff and exact batch-width compression optimum"
-      lean: "BatchDrd.joint_capacity_round_feasibility_and_optimum"
+    - source: "Voskresenskii (doi:10.5281/zenodo.25601139, Chapter 2: general-cost spine reduction, joint (cap, r) feasibility, and block-savings identity)"
+      lean: "BatchDrd.general_cost_spine_reduction_and_feasibility"
       module: "Solution"
       status: "proved"
-      note: "Proves feasibility iff n <= r * cap, exact optimality IsOptimal n cap r (optimum n r) for all 0 < r and n <= r * cap, sequential optimality 2 * n, and boundary identities."
-    - source: "Randomized batch policy minimax lower bound"
-      lean: "BatchDrd.randomized_batch_minimax_lower_bound"
+      note: "Proves feasibility n <= r * cap, OPT-blind spinePolicy cost dominance for arbitrary (c, w), and exact block-savings formula."
+    - source: "Voskresenskii (doi:10.5281/zenodo.25601139, Chapter 2: dyadic zero-penalty batch-width compression optimum)"
+      lean: "BatchDrd.dyadic_zero_penalty_width_compression_optimum"
       module: "Solution"
       status: "proved"
-      note: "Proves optimum n r <= sum_i w_i * score n (P i) across all probability mixtures of valid (cap, r)-bounded policies."
-    - source: "Exact finite-n, r-round adaptivity gap and divisibility characterization"
-      lean: "BatchDrd.exact_adaptivity_gap"
+      note: "Proves IsOptimal n cap r (optimum n r) for all 0 < r and n <= r * cap."
+    - source: "Voskresenskii (doi:10.5281/zenodo.25601139, Chapter 2: 2-round PARTITION reduction and non-contiguous Smith-order counterexample)"
+      lean: "BatchDrd.two_round_partition_reduction_and_smith_order_counterexample"
       module: "Solution"
       status: "proved"
-      note: "Proves optimum n r / (2 * n) >= r * (2^(n / r) - 1) / n with equality iff r | n and strict continuous envelope decrease."
+      note: "Proves 2-round proportional testing reduces to PARTITION and exhibits the 3-item c_i/w_i-ordered instance forcing non-contiguous batch {0, 2}."
+    - source: "Voskresenskii (doi:10.5281/zenodo.25601139, Chapter 2: universal (3/4) W randomized two-batch lower bound)"
+      lean: "BatchDrd.randomized_two_batch_search_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves worst-item expected query cost >= (3/4) * load w univ for every randomized two-batch partition lottery."
+    - source: "Voskresenskii (doi:10.5281/zenodo.25601139, Chapter 2: exact uncapped vs width-capped randomized minimax values on heavy-spike profiles)"
+      lean: "BatchDrd.spike_values_and_width_compression_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Proves V(2k + 2) = (W^2 - H*L)/W and V(k + 1) = (W^2 - A*B)/W over all covering lotteries."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.
