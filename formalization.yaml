@@ -12,15 +12,20 @@ project:
     n <= r * cap, and exact ordered-partition block-savings identity;
     (2) exact dyadic (cap, r) minimum expected cost 2 * ((r + n % r) * 2^(n / r) - r), proving
     zero expected-cost penalty when compressing batch width from n down to ceil(n / r);
-    (3) exact 2-round reduction of proportional-weight (c = w = s) batch testing to PARTITION
-    ((3/4) S^2 lower bound achieved iff an exact half-weight split exists), paired with a
-    3-item c_i / w_i-ordered counterexample where every optimal 2-round policy must query the
-    non-contiguous first batch {0, 2};
-    (4) universal (3/4) W worst-case expected query cost lower bound across all randomized
+    (3) exact 2-round reduction of proportional-weight (c = w = s) batch testing with
+    no-defect mass q >= 0 to PARTITION (minimum expected cost q * S + (3/4) S^2, specializing
+    to (3/4) S^2 at q = 0, achieved iff an exact half-weight split tot s A = S / 2 exists),
+    paired with a 3-item c_i / w_i-ordered counterexample where every optimal 2-round policy
+    must query the non-contiguous first batch {0, 2};
+    (4) universal lower bound (3/4) W^2 on the unnormalized w-weighted sum of expected query
+    costs (implying a (3/4) W worst-case expected query cost lower bound) across all randomized
     two-batch partition lotteries; and
     (5) exact 2-round randomized minimax values on (2k + 2)-item heavy-spike profiles over all
     covering lotteries (including overlapping repeat queries), proving V(2k + 2) = (W^2 - H*L)/W
-    versus V(k + 1) = (W^2 - A*B)/W and establishing a strict worst-case width-compression penalty.
+    versus V(k + 1) = (W^2 - A*B)/W: at k = 0 (2 items, where L = B = d and A = H) the capped
+    and uncapped minimax values coincide (V(2) = V(1)), whereas for every k > 0 (with d > 0 and
+    L = (2k + 1) * d <= H) compressing width from 2k + 2 to k + 1 incurs a strict worst-case
+    width-compression gap V(2k + 2) < V(k + 1).
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -63,9 +68,11 @@ related_formalizations:
 
 status:
   scope: >-
-    Unconditionally proves all five advertised theorems in Challenge.lean (plus supporting
-    dyadic envelope and round-tradeoff monotonicity lemmas in BatchDrd.Core) with zero sorry,
-    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    Unconditionally proves in Solution and BatchDrd.* all five advertised theorems declared
+    with deliberate sorry placeholders in Challenge.lean (plus supporting dyadic envelope and
+    round-tradeoff monotonicity lemmas in BatchDrd.Core), verified by lake comparator with
+    zero sorry in Solution and proof modules, zero native_decide, and only standard Lean
+    axioms [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -110,8 +117,9 @@ review:
   notes: >-
     Human author self-assessment by Aleksei Voskresenskii: audited all general-cost spine,
     PARTITION/Smith, dyadic compression, and CoveringLottery minimax definitions and theorem
-    signatures in Challenge.lean, verified zero sorry, zero native_decide, and standard axioms
-    only, and checked Challenge-Solution compatibility via lake comparator.
+    signatures in Challenge.lean, verified zero sorry across Solution and all proof modules,
+    zero native_decide, and standard axioms only, and checked Challenge-Solution compatibility
+    via lake comparator.
 
 alignment:
   namespace: "BatchDrd"
@@ -140,7 +148,7 @@ alignment:
       lean: "BatchDrd.spike_values_and_width_compression_gap"
       module: "Solution"
       status: "proved"
-      note: "Proves V(2k + 2) = (W^2 - H*L)/W and V(k + 1) = (W^2 - A*B)/W over all covering lotteries."
+      note: "Proves V(2k + 2) = (W^2 - H*L)/W and V(k + 1) = (W^2 - A*B)/W over all covering lotteries (coinciding at k = 0 and yielding a strict gap V(2k + 2) < V(k + 1) for k > 0)."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

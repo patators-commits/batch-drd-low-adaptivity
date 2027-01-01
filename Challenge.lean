@@ -28,15 +28,19 @@ Standalone operational formalization of bounded-width, bounded-round adaptive ba
    and exact ordered-partition savings identity;
 2. Exact dyadic `(cap, r)` optimality `IsOptimal n cap r (optimum n r)` (`2 * ((r + n % r) * 2^(n / r) - r)`),
    proving zero expected-cost penalty under batch-width compression from `n` down to `⌈n / r⌉`;
-3. Exact 2-round reduction of proportional-weight (`c = w = s`) batch identification to `PARTITION`
-   (`(3/4) S^2` lower bound achieved iff an equal-weight split exists) paired with an explicit
-   3-item `c_i / w_i`-ordered counterexample (`smithC`, `smithW`) where every optimal 2-round
-   policy must query the non-contiguous first batch `{0, 2}`;
-4. Universal `(3/4) W` worst-case expected query cost lower bound across all randomized 2-batch
+3. Exact 2-round reduction of proportional-weight (`c = w = s`, no-defect mass `q ≥ 0`) batch
+   identification to `PARTITION` (`q S + (3/4) S^2` lower bound, specializing to `(3/4) S^2` at
+   `q = 0`, achieved iff an equal-weight split exists) paired with an explicit 3-item
+   `c_i / w_i`-ordered counterexample (`smithC`, `smithW`) where every optimal 2-round policy must
+   query the non-contiguous first batch `{0, 2}`;
+4. Universal `(3/4) W^2` lower bound on the unnormalized `w`-weighted sum of expected query costs
+   (and `(3/4) W` worst-case expected query cost lower bound) across all randomized 2-batch
    partition lotteries; and
 5. Exact randomized minimax worst-case values on `(2k + 2)`-item heavy-spike profiles (`SpikeMinimax.V`),
-   proving `V(2k + 2) = (W^2 - H L) / W` versus `V(k + 1) = (W^2 - A B) / W` and establishing a
-   strict worst-case width-compression penalty between uncapped width `n` and balanced width `⌈n / 2⌉`.
+   proving `V(2k + 2) = (W^2 - H L) / W` versus `V(k + 1) = (W^2 - A B) / W`: at `k = 0` (`L = B = d`,
+   `A = H`) the capped and uncapped minimax values coincide (`V(2) = V(1)`), whereas for every `k > 0`
+   compressing width from `2k + 2` to `k + 1 = ⌈n / 2⌉` incurs a strict worst-case width-compression
+   gap `V(2k + 2) < V(k + 1)`.
 -/
 
 abbrev Batch := Finset ℕ
@@ -294,8 +298,10 @@ theorem two_round_partition_reduction_and_smith_order_counterexample
 
 /-- **Universal `(3/4) W` Randomized Two-Batch Search Lower Bound**: for every width-`b` randomized
 two-batch partition lottery `L : Lottery I K b` over a nonempty finite universe `I` and arbitrary
-nonnegative item costs `w : I → K`, the `w`-weighted average cost is at least `(3/4) (load w univ)^2`
-and some item incurs expected cost at least `(3/4) * load w univ`. -/
+nonnegative item costs `w : I → K`, the unnormalized `w`-weighted sum of expected query costs
+`∑ i, w i * L.expected w i` is at least `(3/4) (load w univ)^2` (so the normalized `w`-weighted
+average is at least `(3/4) * load w univ` whenever `load w univ > 0`) and some item incurs expected
+cost at least `(3/4) * load w univ`. -/
 theorem randomized_two_batch_search_lower_bound
     {I K : Type} [Fintype I] [DecidableEq I]
     [Field K] [ConditionallyCompleteLinearOrder K] [IsStrictOrderedRing K]
@@ -308,13 +314,14 @@ theorem randomized_two_batch_search_lower_bound
     ∃ i, (3 / 4 : K) * load w univ ≤ L.expected w i := by
   sorry
 
-/-- **Exact Randomized Minimax Values & Strict Width-Compression Gap on Heavy-Spike Profiles**:
+/-- **Exact Randomized Minimax Values & Width-Compression Gap on Heavy-Spike Profiles**:
 on any `(2k + 2)`-item universe `I` with heavy-spike costs `spike h H d` (`d > 0`, `L = (2k + 1) d ≤ H`,
 `W = H + L`, `A = H + k d`, `B = (k + 1) d`), the uncapped 2-round randomized minimax expected cost
 over all covering lotteries (`sᶜ ⊆ t`, overlapping repeats permitted) is
-`V(2k + 2) = (W^2 - H L) / W`, whereas compressing batch width to the balanced threshold
-`b = k + 1 = ⌈n / 2⌉` raises the exact randomized minimax cost to `V(k + 1) = (W^2 - A B) / W`,
-with `r * V(2k + 2) < V(k + 1) ↔ r * (W^2 - H L) < W^2 - A B`. -/
+`V(2k + 2) = (W^2 - H L) / W`, and at the balanced width cap `b = k + 1 = ⌈n / 2⌉` the exact
+randomized minimax cost is `V(k + 1) = (W^2 - A B) / W`, with
+`r * V(2k + 2) < V(k + 1) ↔ r * (W^2 - H L) < W^2 - A B` (at `k = 0`, `L = B = d` and `A = H` so
+`V(2) = V(1)` coincide; for `k > 0`, `A * B < H * L` gives a strict gap `V(2k + 2) < V(k + 1)`). -/
 theorem spike_values_and_width_compression_gap
     {I K : Type} [Fintype I] [DecidableEq I]
     [Field K] [ConditionallyCompleteLinearOrder K] [IsStrictOrderedRing K]
