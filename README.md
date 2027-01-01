@@ -24,3 +24,4 @@ ruby scripts/validate-formalization.rb
 ```
 
 Submissions to Palomar use [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).
+
